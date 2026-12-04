@@ -10,6 +10,8 @@
 - `tests/test_paper_plugin.py`가 필수 참고 문서 8개 경로를 확인하도록 함께 가져왔다. 문구의 모델 행동 효과는 검증하지 않았다.
 - review-workflow 0.2.1→0.2.2: 같은 설치 계열(`local-20261120`)에서 `input_inventory_complete`를 JSON boolean일 때만 인정하는 수정과 테스트를 가져왔다.
 - 스캔·중복 분석·추천 생성 스크립트가 누락·읽기 실패를 `coverage` 메타데이터로 전달하는 수정, `tests/test_inventory_coverage.py`, `sources/2026-11-13-radar-source-and-loading.md`, README의 수집 범위 표시 절을 가져왔다. README의 나머지 설치본 문구(추적 대상 42개, v0.1.23 설치 안내)는 낡은 내용이라 가져오지 않았다.
+- paper-research 0.1.2→0.1.3: 연구 주제를 추천·순위화할 때 연구의 중요성과 노출–결과의 연결, 선행연구의 빈틈을 먼저 보고 자료 분석 가능성은 그다음에 확인하도록 `SKILL.md`에 한 문단을 추가했다. 근거는 실제 사용(Codex·GPT-6.2 Astra)에서 반복된 교정 요청이며, 맥 Codex(GPT-6.2 Astra)에서 가상 사례 3개를 수정 전후 각 1회 실행했다. 주제 추천 사례는 수정 후 세 주제 모두 노출–결과 연결 가설을 먼저 제시했고(수정 전 0/3), 논문 요약과 확정 질문 다듬기 사례는 달라지지 않았다. 조건당 1회이고 실제 자료·문헌 검색이 없는 축소 시험이라 실사용 개선의 증명은 아니다.
+- 스킬 작성 가이드 5개(Anthropic 모범 사례, Agent Skills 표준의 작성·평가, Codex build skills, Claude Code skills)를 추적 출처에 추가해 44→49개가 됐다. Agent Skills 표준은 Claude Code·Codex 문서가 함께 링크하는 공개 표준이라, 등록 허용 호스트에 `agentskills.io`를 추가했다. 등록은 조회 성공이나 내용 반영을 뜻하지 않는다.
 
 ## v0.1.24 — 2026-11-20
 

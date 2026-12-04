@@ -18,7 +18,7 @@ Install only the plugins you need. Agent Policy Radar favors the host's native b
 | --- | --- | --- |
 | **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.24 |
 | **`review-workflow`** | Organize review findings, fixes, and verification without an endless review loop. | 0.2.2 |
-| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.2 |
+| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.3 |
 | **`ui-design-director`** | Design and review English/Korean UI, PowerPoint, and Word with shared color and typography. | 0.2.1 |
 
 These plugins are independent. Installing or updating the base plugin does not install the others. If you only need research assistance, install `paper-research` alone.
@@ -232,7 +232,7 @@ These checks do not establish better model performance, exhaustive literature se
 
 ### Guidance tracking
 
-As of **2026-11-20**, the 44-source registry also tracks GPT-6.2 Astra/Sol, Claude Fable/Mythos 5.2, and GPT-6.1 Terra alongside earlier model and TypeSafe/Jev guidance. The [model-transition review reference](skills/agent-policy-radar/references/model-transitions.md) distinguishes direct API compatibility, managed harnesses, and behavioral remedies that need local evidence. Releases do not automatically change personal instructions or reasoning effort. Registry cadence is metadata, not a scheduler.
+As of **2026-11-20**, the 49-source registry also tracks GPT-6.2 Astra/Sol, Claude Fable/Mythos 5.2, and GPT-6.1 Terra alongside earlier model and TypeSafe/Jev guidance. The [model-transition review reference](skills/agent-policy-radar/references/model-transitions.md) distinguishes direct API compatibility, managed harnesses, and behavioral remedies that need local evidence. Releases do not automatically change personal instructions or reasoning effort. Registry cadence is metadata, not a scheduler.
 
 See the dated [model guidance](sources/2026-10-01-model-guidance.md), [October 6 update](sources/2026-10-06-guidance-update.md), [October 15 update](sources/2026-10-15-guidance-update.md), [October 23 source maintenance](sources/2026-10-23-api-source-maintenance.md), and [Claude model differences](sources/2026-09-29-opus-sonnet55-guidance.md). These records are date-specific, not a live compatibility guarantee.
 

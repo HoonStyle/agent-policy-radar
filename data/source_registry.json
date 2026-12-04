@@ -307,6 +307,41 @@
       "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
       "kind": "model-reference",
       "cadence": "weekly"
+    },
+    {
+      "id": "anthropic-skill-best-practices",
+      "label": "Anthropic skill authoring best practices (concision, degrees of freedom, evaluation; not harness loading rules)",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "openai-codex-build-skills",
+      "label": "Codex build skills (loading budget, description matching; client dependent)",
+      "url": "https://learn.chatgpt.com/codex/build-skills",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "claude-code-skills",
+      "label": "Claude Code skills (loading, lifecycle after compaction, frontmatter)",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "agentskills-best-practices",
+      "label": "Agent Skills standard: best practices for skill creators (cross-vendor; not a harness contract)",
+      "url": "https://agentskills.io/skill-creation/best-practices",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "agentskills-evaluating",
+      "label": "Agent Skills standard: evaluating skills (eval workflow; no built-in runner)",
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
     }
   ]
 }

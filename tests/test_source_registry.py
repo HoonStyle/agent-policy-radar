@@ -13,7 +13,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len(sources), len({s['url'] for s in sources}))
         hosts = {'platform.claude.com', 'code.claude.com', 'developers.openai.com',
                  'cookbook.openai.com', 'learn.chatgpt.com', 'modelcontextprotocol.io',
-                 'docs.typesafe.ai'}
+                 'docs.typesafe.ai', 'agentskills.io'}
         for source in sources:
             url = urlsplit(source['url'])
             self.assertEqual(url.scheme, 'https')
