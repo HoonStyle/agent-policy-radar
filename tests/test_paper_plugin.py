@@ -19,7 +19,16 @@ class PaperPluginTests(unittest.TestCase):
         skill = PLUGIN / 'skills/paper-research/SKILL.md'
         text = skill.read_text(encoding='utf-8')
         self.assertTrue(text.startswith('---\nname: paper-research\n'))
-        for relative in re.findall(r'\]\((references/[^)]+)\)', text):
+        references = set(re.findall(r'\]\((references/[^)]+)\)', text))
+        # These routes are the documented research stages and nursing support.
+        # Checking only links that happen to remain accepts an empty skill.
+        self.assertEqual(references, {
+            'references/discovery.md', 'references/appraisal.md',
+            'references/reproduction.md', 'references/writing.md',
+            'references/nursing.md', 'references/nursing-data.md',
+            'references/nursing-analysis.md', 'references/evidence-template.md',
+        })
+        for relative in references:
             self.assertTrue((skill.parent / relative).is_file(), relative)
         self.assertNotIn('/Users/', text)
 

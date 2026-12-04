@@ -17,8 +17,8 @@ Install only the plugins you need. Agent Policy Radar favors the host's native b
 | Plugin | Purpose | Version |
 | --- | --- | --- |
 | **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.24 |
-| **`review-workflow`** | Organize review findings, fixes, and verification without an endless review loop. | 0.2.1 |
-| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.1 |
+| **`review-workflow`** | Organize review findings, fixes, and verification without an endless review loop. | 0.2.2 |
+| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.2 |
 | **`ui-design-director`** | Design and review English/Korean UI, PowerPoint, and Word with shared color and typography. | 0.2.1 |
 
 These plugins are independent. Installing or updating the base plugin does not install the others. If you only need research assistance, install `paper-research` alone.
@@ -271,3 +271,7 @@ notes/                      Decision records
 ## License
 
 Project code and original documentation use the [MIT License](LICENSE). Referenced papers, official documentation, and third-party materials retain their respective rights; this license does not replace them.
+
+### Collection coverage
+
+Inventory, overlap analysis, and the current recommendation result retain the same `coverage` metadata. Missing, inaccessible, unreadable, or truncated inputs make it `partial`; old reports without metadata remain `unknown`. A zero candidate count does not mean all requested files were read. `configured-inputs-only` is not a session-loading or filesystem-completeness certificate. Optional unmatched glob patterns and excluded configuration files remain visible in the metadata.

@@ -4,6 +4,13 @@
 
 아래 v0.1.0–v0.1.4 항목은 2026-09-22에 Git 이력과 당시 작업 기록을 바탕으로 **사후 작성**했다. 실시간 감사 로그나 승인 증명으로 간주하지 않는다.
 
+## 미릴리즈 — 2026-12-04
+
+- paper-research 0.1.1→0.1.2: 로컬 설치본(`~/.local/share/agent-policy-radar/releases/d6ae077`, 2026-11-13)에만 있고 이 저장소에는 없던 내용을 가져왔다. 다듬기 요청에서 연구 질문 보존, 체계적 문헌고찰의 검색·선별 기록과 record/report/study 구분, SPIRIT/CONSORT 역할 구분, 투고용 원고의 AI 사용 공개 정책 확인. 근거는 `sources/2026-11-13-paper-research-domain-review.md`.
+- `tests/test_paper_plugin.py`가 필수 참고 문서 8개 경로를 확인하도록 함께 가져왔다. 문구의 모델 행동 효과는 검증하지 않았다.
+- review-workflow 0.2.1→0.2.2: 같은 설치 계열(`local-20261120`)에서 `input_inventory_complete`를 JSON boolean일 때만 인정하는 수정과 테스트를 가져왔다.
+- 스캔·중복 분석·추천 생성 스크립트가 누락·읽기 실패를 `coverage` 메타데이터로 전달하는 수정, `tests/test_inventory_coverage.py`, `sources/2026-11-13-radar-source-and-loading.md`, README의 수집 범위 표시 절을 가져왔다. README의 나머지 설치본 문구(추적 대상 42개, v0.1.23 설치 안내)는 낡은 내용이라 가져오지 않았다.
+
 ## v0.1.24 — 2026-11-20
 
 - GPT-6.2 Astra·Sol, Claude Fable/Mythos 5.2 및 GPT-6.1 Terra 관련 공식 출처를 반영해 추적 대상 39→44개로 갱신했다. rolling guide의 설명은 현재 Astra·Sol 적용 범위로 정정했다.

@@ -29,24 +29,59 @@ def expand_path(p: str) -> Path:
     return Path(os.path.expandvars(os.path.expanduser(p))).resolve()
 
 
-def unique_paths(config: dict) -> list[tuple[str, Path, str]]:
+def collect_paths(config: dict):
+    """Resolve and inspect each discovered path once; preserve failed coverage."""
     seen = set()
+    attempted = set()
     out = []
-    for t in config.get("targets", []):
-        path = expand_path(t["path"])
-        key = str(path)
-        if path.is_file() and key not in seen:
+    issues = []
+    unmatched = []
+    skipped = []
+
+    def consider(raw, scope, tid=None, explicit=False):
+        if raw in attempted:
+            return
+        attempted.add(raw)
+        stage = "resolve"
+        try:
+            path = expand_path(raw)
+            key = str(path)
+            if key in seen:
+                return
             seen.add(key)
-            out.append((t.get("scope", "unknown"), path, t.get("id", path.name)))
+            stage = "stat"
+            if not path.is_file():
+                if not explicit and path.is_dir():
+                    skipped.append({"path": key, "scope": scope, "reason": "glob-directory"})
+                    return
+                issues.append({"id": tid or path.name, "scope": scope, "path": key,
+                               "stage": stage, "reason": "unavailable-or-not-file"})
+                return
+            out.append((scope, path, tid or path.name))
+        except (OSError, RuntimeError, ValueError) as error:
+            issues.append({"id": tid or str(raw), "scope": scope, "path": str(raw),
+                           "stage": stage, "error": repr(error)})
+
+    for target in config.get("targets", []):
+        consider(target["path"], target.get("scope", "unknown"), target.get("id"), explicit=True)
     for g in config.get("globs", []):
         pattern = os.path.expandvars(os.path.expanduser(g["pattern"]))
-        for match in glob.glob(pattern):
-            path = Path(match).resolve()
-            key = str(path)
-            if path.is_file() and key not in seen:
-                seen.add(key)
-                out.append((g.get("scope", "unknown"), path, path.stem))
-    return out
+        try:
+            matches = glob.glob(pattern)
+        except (OSError, RuntimeError, ValueError) as error:
+            issues.append({"path": pattern, "scope": g.get("scope", "unknown"),
+                           "stage": "glob", "error": repr(error)})
+            continue
+        if not matches:
+            unmatched.append(pattern)
+        for match in matches:
+            consider(match, g.get("scope", "unknown"))
+    return out, issues, unmatched, skipped
+
+
+def unique_paths(config: dict) -> list[tuple[str, Path, str]]:
+    """Compatibility helper; reporting callers use collect_paths for coverage."""
+    return collect_paths(config)[0]
 
 
 def lines_matching(lines: list[str], terms: list[str]) -> list[dict]:
@@ -79,8 +114,9 @@ def main() -> int:
     config = load_json(TARGETS, {"targets": [], "globs": []})
     records = []
     all_fp = Counter()
+    paths, issues, unmatched, skipped = collect_paths(config)
 
-    for scope, path, tid in unique_paths(config):
+    for scope, path, tid in paths:
         # MCP config values may contain credentials. Do not read or excerpt them.
         # Also reject arbitrary cache/config file types regardless of their label.
         if scope == "mcp" or path.suffix.lower() != ".md":
@@ -90,6 +126,9 @@ def main() -> int:
         try:
             raw = path.read_bytes()
             truncated = len(raw) > args.max_bytes
+            if truncated:
+                issues.append({"id": tid, "scope": scope, "path": str(path),
+                               "stage": "truncated", "bytes": len(raw), "max_bytes": args.max_bytes})
             text = raw[: args.max_bytes].decode("utf-8", "replace")
             lines = text.splitlines()
             fp = sentence_fingerprints(text)
@@ -111,9 +150,22 @@ def main() -> int:
             })
         except Exception as e:  # noqa: BLE001
             records.append({"id": tid, "scope": scope, "path": str(path), "error": repr(e)})
+            issues.append({"id": tid, "scope": scope, "path": str(path),
+                           "stage": "read", "error": repr(e)})
 
     duplicate_sentences = {k: v for k, v in all_fp.items() if v > 1}
     report = {
+        "coverage": {
+            "status": "partial" if issues else "configured-inputs-only",
+            "explicit_target_count": len(config.get("targets", [])),
+            "scanned_file_count": sum(not r.get("error") and not r.get("excluded") for r in records),
+            "excluded_count": sum(bool(r.get("excluded")) for r in records),
+            "skipped_glob_directories": skipped,
+            "issues": issues,
+            "unmatched_globs": unmatched,
+            "limitations": ["Configured inputs only; not proof of session loading",
+                            "Unmatched optional globs do not establish complete filesystem coverage"],
+        },
         "target_count": len(records),
         "records": records,
         "duplicate_sentence_count": len(duplicate_sentences),
@@ -121,7 +173,9 @@ def main() -> int:
     }
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"scanned {len(records)} instruction files")
+    print(f"inventoried {len(records)} targets; read {report['coverage']['scanned_file_count']} instruction files")
+    if report["coverage"]["status"] == "partial":
+        print(f"Partial collection: {len(issues)} unavailable, unreadable or truncated target(s)")
     print(f"report: {REPORT.relative_to(ROOT)}")
     return 0
 

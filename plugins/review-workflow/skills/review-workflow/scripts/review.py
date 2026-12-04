@@ -106,7 +106,7 @@ def classify(review):
         return 'unknown'
     if actor == first:
         return 'self'
-    if not isinstance(inputs, list) or not inputs or not review.get('input_inventory_complete'):
+    if not isinstance(inputs, list) or not inputs or review.get('input_inventory_complete') is not True:
         return 'unknown'
     if any(not isinstance(x, dict) or x.get('kind') not in INPUTS or not x.get('reference') for x in inputs):
         return 'unknown'
@@ -145,6 +145,8 @@ def validate(data):
             if any(not finding.get(key) for key in ['requirement_reference', 'observed_boundary', 'unconfirmed_scope']):
                 errors.append(f'{fid}: requirement/boundary/unconfirmed scope required (use explicit none if appropriate)')
     for event in data.get('passes', []):
+        if 'input_inventory_complete' in event and type(event['input_inventory_complete']) is not bool:
+            errors.append('input_inventory_complete must be a JSON boolean when supplied')
         refs = event.get('finding_ids', [])
         if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
             errors.append(f'{event.get("id", "pass")}: finding_ids must be a list of strings')

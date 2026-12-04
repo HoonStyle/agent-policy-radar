@@ -13,6 +13,8 @@ Infer the task from supplied papers/question. Ask only for missing information t
 
 Choose one or more stages below; never run all stages just because this skill supports them. A short answer needs no new ledger. Use the project's existing conventions for larger work and ask before creating persistent files outside the requested output. Prefer the user's output language. Preserve user/project requirements and native harness behavior.
 
+When refining an existing idea, design or text, keep the current research question and accepted constraints as the baseline, and change only the requested dimension and degree. A small refinement is not a change of research purpose. If the available data or novelty check cannot support the original question, explain that limit rather than silently replacing the question with one the data can answer. Separate a same-question revision from a purpose-changing alternative, stating what the alternative no longer answers; do not treat it as the chosen direction without the user choosing it. An explicit request to reframe or explore alternatives permits that exploration. Correct verified errors and honor explicit changes of direction; preserve earlier requirements only while they remain applicable. Before returning a revision, check both whether it makes the requested improvement and whether it retains still-valid requirements, comparing the question it actually answers with the requested one. No extra ledger or repeated approval is needed for edits that stay within the requested scope.
+
 | Stage | Work | Reference to read when needed |
 | --- | --- | --- |
 | 탐색 / Discovery | Scope a question, search scholarly sources, record coverage | [Discovery and comparison](references/discovery.md) |

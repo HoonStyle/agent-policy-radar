@@ -128,10 +128,17 @@ def main() -> int:
 
     # Sort for readability.
     candidates.sort(key=lambda c: ({"high": 0, "medium": 1, "low": 2}.get(c["risk"], 3), c["type"], ",".join(c["categories"])))
-    report = {"candidate_count": len(candidates), "candidates": candidates[:500]}
+    coverage = inv.get("coverage", {"status": "unknown", "issues": [],
+                                   "limitations": ["Input inventory has no coverage metadata"]})
+    report = {"candidate_count": len(candidates), "candidates": candidates[:500], "coverage": coverage}
     JSON_REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = ["# Instruction Overlap Analysis", "", f"Candidates: {len(candidates)}", ""]
+    lines += [f"Collection coverage: {coverage['status']}",
+              "Candidate count is not a completeness or session-loading verdict.", ""]
+    for issue in coverage.get("issues", []):
+        lines.append(f"- {issue.get('stage', 'unknown')}: `{issue.get('path', '')}` — {issue.get('error', issue.get('reason', 'partial input'))}")
+    lines.append("")
     for i, c in enumerate(candidates[:80], 1):
         lines += [f"## {i}. {c['type']} — {c['risk']}", "", f"- Categories: {', '.join(c['categories'])}", f"- Scopes: {', '.join(c['scopes'])}", f"- Approval required: {c['approval_required']}", f"- Auto-edit allowed: {c['auto_edit_allowed']}", f"- Recommendation: {c['recommendation']}", "", "Evidence:", ""]
         for e in c["evidence"][:6]:
@@ -140,6 +147,8 @@ def main() -> int:
         lines.append("")
     MD_REPORT.write_text("\n".join(lines), encoding="utf-8")
     print(f"candidates: {len(candidates)}")
+    if coverage["status"] != "configured-inputs-only":
+        print(f"Collection coverage: {coverage['status']}; see retained issue details")
     print(f"reports: {JSON_REPORT.relative_to(ROOT)}, {MD_REPORT.relative_to(ROOT)}")
     return 0
 

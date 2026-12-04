@@ -41,7 +41,9 @@ class Regressions(unittest.TestCase):
             config = root / 'mcp.json'
             config.write_text('{"api_key":"FAKE_SECRET_ONLY"}', encoding='utf-8')
             out = root / 'inventory.json'
-            with patch.object(scan, 'REPORT', out), patch.object(scan, 'ROOT', root), patch.object(scan, 'unique_paths', return_value=[('mcp', config, 'fixture')]), patch.object(sys, 'argv', ['scan']):
+            targets = root / 'targets.json'
+            targets.write_text(json.dumps({'targets': [{'id': 'fixture', 'scope': 'mcp', 'path': str(config)}], 'globs': []}), encoding='utf-8')
+            with patch.object(scan, 'REPORT', out), patch.object(scan, 'ROOT', root), patch.object(scan, 'TARGETS', targets), patch.object(sys, 'argv', ['scan']):
                 scan.main()
             text = out.read_text(encoding='utf-8')
             self.assertNotIn('FAKE_SECRET_ONLY', text)

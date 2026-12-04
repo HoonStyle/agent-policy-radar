@@ -25,6 +25,23 @@ class WorkflowTests(unittest.TestCase):
         data['reviewer'] = 'A'
         self.assertEqual(r.classify(data), 'self')
 
+    def test_inventory_complete_requires_boolean(self):
+        base = {'reviewer': 'B', 'initial_reviewer': 'A', 'execution_reference': 'run',
+                'inputs': [{'kind': 'source', 'reference': 'file'}]}
+        for value in ('false', 'true', 0, 1, None, [], {}):
+            with self.subTest(value=value):
+                event = dict(base, input_inventory_complete=value)
+                event['classification'] = r.classify(event)
+                self.assertEqual(event['classification'], 'unknown')
+                self.assertTrue(r.validate({'schema_version': 1, 'passes': [event]}))
+        for value, expected in ((True, 'independent'), (False, 'unknown')):
+            event = dict(base, input_inventory_complete=value)
+            event['classification'] = r.classify(event)
+            self.assertEqual(event['classification'], expected)
+            self.assertFalse(r.validate({'schema_version': 1, 'passes': [event]}))
+        event = dict(base, classification='unknown')
+        self.assertFalse(r.validate({'schema_version': 1, 'passes': [event]}))
+
     def test_pass_references(self):
         data = {'schema_version': 1, 'findings': [{'id': 'R-001', 'status': 'open'}],
                 'passes': [{'classification': 'unknown', 'finding_ids': ['R-001']}]}

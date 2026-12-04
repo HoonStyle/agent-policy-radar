@@ -71,6 +71,8 @@ Classification is derived, not accepted from the input's classification field:
 - Distinct reviewers with a complete input inventory including briefing or initial-judgment: comparative.
 - Otherwise: unknown. `other` inputs preclude independent classification.
 
+When supplied, `input_inventory_complete` must be a JSON boolean; strings, numbers and null are rejected. Omit the field when completeness is unknown.
+
 This reflects declared inputs only; it cannot inspect hidden/shared context or establish actual independence. Record the full provided input scope honestly. Model identity is optional and must not be guessed.
 
 ## Baseline limits
