@@ -16,9 +16,9 @@ Install only the plugins you need. Agent Policy Radar favors the host's native b
 
 | Plugin | Purpose | Version |
 | --- | --- | --- |
-| **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.25 |
+| **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.26 |
 | **`review-workflow`** | Organize review findings, fixes, and verification without an endless review loop. | 0.2.2 |
-| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.3 |
+| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.4 |
 | **`ui-design-director`** | Design and review English/Korean UI, PowerPoint, and Word with shared color and typography. | 0.2.1 |
 
 These plugins are independent. Installing or updating the base plugin does not install the others. If you only need research assistance, install `paper-research` alone.
@@ -29,7 +29,7 @@ These plugins are independent. Installing or updating the base plugin does not i
 
 ### Requirements
 
-- Claude Code or Codex CLI, already installed and authenticated, plus Git.
+- Git and an installed, authenticated CLI. Claude Code and Codex support the marketplace. Paper Research also supports Antigravity CLI (`agy`).
 - **Python 3.10+** for the Policy Radar CLI and optional Review Workflow recording tools. CI uses Python 3.11.
 - Paper Research's skill documents do not require Python. Search, document access, and statistical execution depend on your host and available tools.
 
@@ -61,12 +61,21 @@ codex plugin add ui-design-director@agent-policy-radar
 
 Start a **new session** after installation. Check the installed plugins with `claude plugin list` or `codex plugin list`.
 
+### Antigravity CLI
+
+From the root of the checked-out release, install Paper Research and confirm it appears in the plugin list.
+
+```sh
+agy plugin install ./plugins/paper-research
+agy plugin list
+```
+
 ### Pi
 
 The root Policy Radar skill is also available as a version-pinned Pi package:
 
 ```sh
-pi install git:github.com/HoonStyle/agent-policy-radar@v0.1.25
+pi install git:github.com/HoonStyle/agent-policy-radar@v0.1.26
 ```
 
 This does not automatically register the optional plugins as Pi skills and does not imply npm publication or gallery listing.

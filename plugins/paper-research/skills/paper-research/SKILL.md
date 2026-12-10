@@ -24,7 +24,7 @@ When refining an existing idea, design or text, keep the current research questi
 | 연구 설계 / Design | Form testable hypotheses and an appropriate evaluation plan | [Reproduction and design](references/reproduction.md) |
 | 집필 / Writing | Build an argument with verified citations and declared limitations | [Writing and citation checks](references/writing.md) |
 
-When proposing or ranking research topics, start from why the question matters and how the exposure and outcome are connected in theory or practice, then what prior work leaves unanswered. Check data feasibility after that: available variables and sample size show that a study can be run, not that it is worth running.
+When proposing or ranking new research topics, base priority on why each question matters, the hypothesized exposure–outcome link or rationale for studying the phenomenon, and what the closest prior work you verified leaves open. Explain what a proposed replication or extension would add. Judge feasibility separately using measurement validity, available data, and relevant sample or event counts. Use feasibility limits to qualify or defer recommendations, and explain what gives a recommended candidate priority. Identify contributions that remain provisional. If the user requests a feasibility-first assessment, present feasibility first and retain the priority criteria. Keep feasibility-only requests to feasibility.
 
 ## Nursing research (optional specialization)
 
