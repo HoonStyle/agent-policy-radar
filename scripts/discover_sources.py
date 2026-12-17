@@ -16,11 +16,13 @@ INDEXES = [
     'https://developers.openai.com/llms.txt',
     'https://learn.chatgpt.com/llms.txt',
     'https://docs.typesafe.ai/llms.txt',
+    'https://antigravity.google/llms.txt',
 ]
 HOSTS = {'code.claude.com', 'platform.claude.com', 'developers.openai.com', 'learn.chatgpt.com',
-         'docs.typesafe.ai'}
+         'docs.typesafe.ai', 'antigravity.google'}
 TERMS = re.compile(r'prompt|migrat|release|changelog|model|instruction|agents\.md|claude\.md', re.I)
 TYPESAFE_TERMS = re.compile(r'\bjev\b|system.one|\bprimitives?\b|\bconfidence\b|\bstate\b|agent.skill', re.I)
+ANTIGRAVITY_TERMS = re.compile(r'\brules?\b|\bskills?\b|\bplugins?\b|gemini\.md|customization', re.I)
 LIMIT = 5_000_000
 
 
@@ -59,8 +61,11 @@ def candidates(text, base):
             except ValueError:
                 valid = False
             relevant = TERMS.search(title + ' ' + url)
-            if valid and urllib.parse.urlsplit(url).hostname == 'docs.typesafe.ai':
+            host = urllib.parse.urlsplit(url).hostname if valid else None
+            if host == 'docs.typesafe.ai':
                 relevant = relevant or TYPESAFE_TERMS.search(title + ' ' + url)
+            elif host == 'antigravity.google':
+                relevant = relevant or ANTIGRAVITY_TERMS.search(title + ' ' + url)
             if valid and relevant:
                 found.setdefault(url, {'url': url, 'title': title, 'index_url': base, 'line': number,
                                        'evidence': line, 'verified': False})

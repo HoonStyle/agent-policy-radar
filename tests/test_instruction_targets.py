@@ -40,6 +40,47 @@ class TargetsTest(unittest.TestCase):
             self.assertEqual(set(found), {home / p for p in paths})
             self.assertEqual(len(found), len(set(found)))
 
+    def test_antigravity_optional_targets_do_not_add_partial_issues(self):
+        existing = [
+            '.gemini/GEMINI.md',
+            '.gemini/config/rules/style.md',
+            '.gemini/config/plugins/gmail/skills/gmail/SKILL.md',
+            'dev/demo/GEMINI.md',
+            'dev/demo/.agents/AGENTS.md',
+            'dev/demo/.agents/rules/testing.md',
+            'dev/demo/.agent/rules/legacy.md',
+            'dev/demo/.agents/skills/helper/SKILL.md',
+            'dev/demo/.agent/skills/legacy-helper/SKILL.md',
+            'Documents/demo/GEMINI.md',
+            'Documents/demo/.agents/rules/doc-rule.md',
+            'Documents/dev/demo/.agents/GEMINI.md',
+            'Documents/dev/demo/.agent/skills/doc-skill/SKILL.md',
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            for relative in existing:
+                p = home / relative
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('Fixture Antigravity rule.', encoding='utf-8')
+            config = json.loads((ROOT / 'data/instruction_targets.json').read_text(encoding='utf-8'))
+            agy_globs = [g for g in config['globs']
+                         if any(k in g['pattern'] for k in ('.gemini', 'GEMINI.md', '.agents/', '.agent/'))]
+            scoped = {'targets': [], 'globs': agy_globs}
+            with patch.dict(os.environ, {'HOME': str(home), 'USERPROFILE': str(home)}):
+                found, issues, _, _ = scanner.collect_paths(scoped)
+            self.assertEqual(issues, [])
+            self.assertCountEqual([p for _, p, _ in found], [home / p for p in existing])
+            scopes = {p.relative_to(home).as_posix(): s for s, p, _ in found}
+            self.assertEqual(scopes['.gemini/GEMINI.md'], 'global')
+            self.assertEqual(scopes['.gemini/config/rules/style.md'], 'global')
+            self.assertEqual(scopes['.gemini/config/plugins/gmail/skills/gmail/SKILL.md'], 'skill')
+            self.assertEqual(scopes['dev/demo/.agents/rules/testing.md'], 'project')
+            self.assertEqual(scopes['dev/demo/.agent/rules/legacy.md'], 'project')
+            self.assertEqual(scopes['dev/demo/.agents/skills/helper/SKILL.md'], 'skill')
+            self.assertEqual(scopes['dev/demo/.agent/skills/legacy-helper/SKILL.md'], 'skill')
+            self.assertEqual(scopes['Documents/demo/.agents/rules/doc-rule.md'], 'project')
+            self.assertEqual(scopes['Documents/dev/demo/.agent/skills/doc-skill/SKILL.md'], 'skill')
+
 
 if __name__ == '__main__':
     unittest.main()

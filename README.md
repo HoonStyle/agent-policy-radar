@@ -16,9 +16,9 @@ Install only the plugins you need. Agent Policy Radar favors the host's native b
 
 | Plugin | Purpose | Version |
 | --- | --- | --- |
-| **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.26 |
+| **`agent-policy-radar`** | Track official guidance and review local instruction inventories, overlap candidates, and proposed edits. | 0.1.27 |
 | **`review-workflow`** | Organize review findings, fixes, and verification without an endless review loop. | 0.2.2 |
-| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.4 |
+| **`paper-research`** | Assist with literature review, research planning, analysis, and writing; includes optional nursing research references. | 0.1.5 |
 | **`ui-design-director`** | Design and review English/Korean UI, PowerPoint, and Word with shared color and typography. | 0.2.1 |
 
 These plugins are independent. Installing or updating the base plugin does not install the others. If you only need research assistance, install `paper-research` alone.
@@ -75,7 +75,7 @@ agy plugin list
 The root Policy Radar skill is also available as a version-pinned Pi package:
 
 ```sh
-pi install git:github.com/HoonStyle/agent-policy-radar@v0.1.26
+pi install git:github.com/HoonStyle/agent-policy-radar@v0.1.27
 ```
 
 This does not automatically register the optional plugins as Pi skills and does not imply npm publication or gallery listing.
@@ -188,7 +188,7 @@ On Windows, use `py -3 scripts\policy_radar.py all`, or `python` if that is your
 
 | Command | Purpose |
 | --- | --- |
-| `discover` | Discover candidate links from four official `llms.txt` indexes |
+| `discover` | Discover candidate links from six official `llms.txt` indexes |
 | `sources` | Check documents registered in `data/source_registry.json` |
 | `scan` | Inventory instructions at configured paths in `data/instruction_targets.json` |
 | `overlap` | Analyze overlap candidates in the existing inventory |
@@ -207,7 +207,7 @@ If external discovery/source checks fail, `all` continues independent local anal
 
 ## Privacy and limitations
 
-- Scans cover configured paths, not every file or custom location on the computer. Edit targets in a maintained checkout; changes inside an installation cache can be lost during updates. General external configuration-file support is not available.
+- Scans cover configured paths (defaulting to Claude/Codex/Pi/Antigravity `~/.gemini/` and `.agents/` instruction paths, selected `dev`/`Documents` projects, and user/plugin skill locations), not every file or custom location on the computer. Edit targets in a maintained checkout; changes inside an installation cache can be lost during updates. General external configuration-file support is not available.
 - MCP configuration analysis is currently excluded.
 - Discovery finds links; it does not verify their contents or automatically register them. First discovery does not imply recent publication.
 - Source changes are relative to saved snapshots. Registered sources can still fail to load, including HTTP 403 responses.
@@ -241,9 +241,9 @@ These checks do not establish better model performance, exhaustive literature se
 
 ### Guidance tracking
 
-As of **2026-11-20**, the 49-source registry also tracks GPT-6.2 Astra/Sol, Claude Fable/Mythos 5.2, and GPT-6.1 Terra alongside earlier model and TypeSafe/Jev guidance. The [model-transition review reference](skills/agent-policy-radar/references/model-transitions.md) distinguishes direct API compatibility, managed harnesses, and behavioral remedies that need local evidence. Releases do not automatically change personal instructions or reasoning effort. Registry cadence is metadata, not a scheduler.
+As of **2026-12-17**, the 56-source registry tracks GPT-6.3 Astra, GPT-6.2 Astra/Sol, Claude Fable/Mythos 5.2, GPT-6.1 Terra, Google Antigravity (`agy` models, rules, skills, plugins, releases, changelog), and earlier model, skill-authoring, and TypeSafe/Jev guidance. Claude Sonnet 4.5 (2026-11-30, Claude API) and OpenAI `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, and `o3-pro` (2026-12-11) are shut down on their respective APIs, and `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and `gpt-4.1-mini` are scheduled for API shutdown on 2027-01-14. The [model-transition review reference](skills/agent-policy-radar/references/model-transitions.md) distinguishes direct API compatibility, managed harnesses, and behavioral remedies that need local evidence. Releases do not automatically change personal instructions or reasoning effort. Registry cadence is metadata, not a scheduler.
 
-See the dated [model guidance](sources/2026-10-01-model-guidance.md), [October 6 update](sources/2026-10-06-guidance-update.md), [October 15 update](sources/2026-10-15-guidance-update.md), [October 23 source maintenance](sources/2026-10-23-api-source-maintenance.md), and [Claude model differences](sources/2026-09-29-opus-sonnet55-guidance.md). These records are date-specific, not a live compatibility guarantee.
+See the dated [2026-12-17 guidance update](sources/2026-12-17-model-guidance-update.md), [model guidance](sources/2026-10-01-model-guidance.md), [October 6 update](sources/2026-10-06-guidance-update.md), [October 15 update](sources/2026-10-15-guidance-update.md), [October 23 source maintenance](sources/2026-10-23-api-source-maintenance.md), and [Claude model differences](sources/2026-09-29-opus-sonnet55-guidance.md). These records are date-specific, not a live compatibility guarantee.
 
 ## Feedback and development
 

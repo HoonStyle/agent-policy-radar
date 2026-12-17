@@ -1,6 +1,13 @@
 {
   "sources": [
     {
+      "id": "openai-gpt63-astra",
+      "label": "GPT-6.3 Astra model reference (API contract; persistent reasoning, audio/video; no Pro/Ultrafast; local availability unverified)",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+      "kind": "model-reference",
+      "cadence": "weekly"
+    },
+    {
       "id": "openai-gpt62-astra",
       "label": "GPT-6.2 Astra model reference (API contract; local availability unverified)",
       "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
@@ -72,7 +79,7 @@
     },
     {
       "id": "openai-latest-model",
-      "label": "OpenAI latest-model guide (rolling; verified 2026-11-20: GPT-6.2 Astra/Sol; prompting examples address both models)",
+      "label": "OpenAI latest-model guide (rolling; verified 2026-12-17: GPT-6.3 Astra; prompting and migration guide)",
       "url": "https://developers.openai.com/api/docs/guides/latest-model.md",
       "kind": "model-prompting",
       "cadence": "weekly"
@@ -341,6 +348,48 @@
       "label": "Agent Skills standard: evaluating skills (eval workflow; no built-in runner)",
       "url": "https://agentskills.io/skill-creation/evaluating-skills",
       "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "antigravity-releases",
+      "label": "Google Antigravity latest releases summary JSON (CLI, App, IDE, models; not local validation)",
+      "url": "https://antigravity.google/api/releases.json",
+      "kind": "release-notes",
+      "cadence": "weekly"
+    },
+    {
+      "id": "antigravity-changelog",
+      "label": "Google Antigravity changelog (full release history across surfaces; not local validation)",
+      "url": "https://antigravity.google/docs/changelog.md",
+      "kind": "release-notes",
+      "cadence": "weekly"
+    },
+    {
+      "id": "antigravity-models",
+      "label": "Google Antigravity models and thinking levels (Gemini 4 Neon/Carbon/Hydrogen, Orchestrator, partner models; plan dependent)",
+      "url": "https://antigravity.google/docs/models.md",
+      "kind": "harness-models",
+      "cadence": "weekly"
+    },
+    {
+      "id": "antigravity-rules",
+      "label": "Google Antigravity rules and AGENTS.md/GEMINI.md loading (cumulative up to repo root; no subfolder on-demand loading)",
+      "url": "https://antigravity.google/docs/rules.md",
+      "kind": "harness-instructions",
+      "cadence": "weekly"
+    },
+    {
+      "id": "antigravity-skills",
+      "label": "Google Antigravity skills (.agents/skills discovery and SKILL.md format)",
+      "url": "https://antigravity.google/docs/skills.md",
+      "kind": "skill-guidance",
+      "cadence": "monthly"
+    },
+    {
+      "id": "antigravity-plugins",
+      "label": "Google Antigravity plugins (bundling skills, MCP, rules, hooks, and agy plugin management)",
+      "url": "https://antigravity.google/docs/plugins.md",
+      "kind": "harness-settings",
       "cadence": "monthly"
     }
   ]

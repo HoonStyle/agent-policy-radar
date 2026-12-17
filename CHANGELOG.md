@@ -4,6 +4,14 @@
 
 아래 v0.1.0–v0.1.4 항목은 2026-09-22에 Git 이력과 당시 작업 기록을 바탕으로 **사후 작성**했다. 실시간 감사 로그나 승인 증명으로 간주하지 않는다.
 
+## v0.1.27 — 2026-12-17
+
+- 모델·하네스 공식 출처를 49개에서 56개로 확장했다(`openai-gpt63-astra` 1건 및 `antigravity.google` 공식 문서 6건 추가, `openai-latest-model` 라벨 갱신). `scripts/discover_sources.py`에 `antigravity.google/llms.txt` 인덱스(총 6개 인덱스)와 Antigravity 전용 탐색 용어를 추가하고, `data/instruction_targets.json`에 Antigravity 선택 지침 경로(`~/.gemini/*`, `GEMINI.md`, `.agents/*`, `.agent/*`)를 글롭으로 등록했다.
+- `skills/agent-policy-radar/SKILL.md`, `references/model-transitions.md`, `AGENTS.md`, 한영 `README`에 GPT-6.3 Astra·GPT-6.2·Claude Fable 5.2·Antigravity(`agy`) 점검 범위를 반영하고, 공식 사실 요약은 `sources/2026-12-17-model-guidance-update.md`에 기록했다.
+- `paper-research`를 0.1.4에서 0.1.5로 올렸다. 동향·빈도·순위·전수성·연구 공백·중복 판단 시 실제 검색 범위와 주요 한계를 앞부분뿐 아니라 표 제목·결론·후속 초안까지 유지하고, 제공 자료만 검토한 외부 리뷰와 독립 문헌검색·출처 대조를 구분하도록 `SKILL.md`와 `references/discovery.md`를 보강했다. `references/nursing-data.md`에는 이차자료 변수별 실제 측정 시점(단회·단일시점 vs 반복 측정)과 기간 중 1회 이상 관측률·특정 시점 실관측률 분모 구분을 추가하고 `SKILL.md` 로딩 조건을 함께 넓혔다. 플러그인 번들에 자동 훅·런타임은 포함하지 않는다.
+- 로컬 회귀 테스트 60개(`test_paper_plugin.py`, `test_release_versions.py`, `test_discovery.py`, `test_instruction_targets.py`, `test_source_registry.py` 포함)와 `npm pack --dry-run` 패키지 경계 검사를 통과했다. macOS 3-CLI(Claude Code·Codex·Antigravity CLI) 및 Windows 2-CLI(Claude Code·Antigravity CLI)에서 변경된 `paper-research` 문구 로딩을 확인했다(Windows Codex는 파일 SHA256 일치는 확인했으나 원격 SSH 샌드박스 파이프 제한으로 실호출 로딩은 미확인). 이 변경은 문서·지침 정합성 보강이며 실사용 품질 개선 실측을 뜻하지 않는다.
+- 기본 플러그인과 마켓 버전을 0.1.27로 맞췄다(선택 플러그인: `paper-research` 0.1.5, `review-workflow` 0.2.2, `ui-design-director` 0.2.1). 태그의 macOS/Windows CI·패키징 검사 통과 후 GitHub Actions가 Release를 생성한다.
+
 ## v0.1.26 — 2026-12-10
 
 - `paper-research`를 0.1.3에서 0.1.4로 올렸다. 신규 연구 주제를 추천하거나 순위화할 때 연구의 중요성, 가설의 연결, 확인한 선행연구의 공백을 순위 근거로 삼는다. 측정과 자료의 제약은 추천 강도에 반영한다. 사용자가 자료 가능성만 물으면 그 범위에서 답한다.

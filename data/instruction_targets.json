@@ -20,10 +20,36 @@
     }
   ],
   "globs": [
+    {"scope": "global", "pattern": "~/.gemini/GEMINI.md"},
+    {"scope": "global", "pattern": "~/.gemini/AGENTS.md"},
+    {"scope": "global", "pattern": "~/.gemini/config/GEMINI.md"},
+    {"scope": "global", "pattern": "~/.gemini/config/AGENTS.md"},
+    {"scope": "global", "pattern": "~/.gemini/config/rules/*.md"},
+    {"scope": "global", "pattern": "%USERPROFILE%/.gemini/GEMINI.md"},
+    {"scope": "global", "pattern": "%USERPROFILE%/.gemini/AGENTS.md"},
+    {"scope": "global", "pattern": "%USERPROFILE%/.gemini/config/GEMINI.md"},
+    {"scope": "global", "pattern": "%USERPROFILE%/.gemini/config/AGENTS.md"},
+    {"scope": "global", "pattern": "%USERPROFILE%/.gemini/config/rules/*.md"},
+    {"scope": "skill", "pattern": "~/.gemini/config/plugins/*/skills/*/SKILL.md"},
+    {"scope": "skill", "pattern": "%USERPROFILE%/.gemini/config/plugins/*/skills/*/SKILL.md"},
     {"scope": "project", "pattern": "~/Documents/*/CLAUDE.md"},
     {"scope": "project", "pattern": "~/Documents/*/AGENTS.md"},
+    {"scope": "project", "pattern": "~/Documents/*/GEMINI.md"},
+    {"scope": "project", "pattern": "~/Documents/*/.agents/AGENTS.md"},
+    {"scope": "project", "pattern": "~/Documents/*/.agents/GEMINI.md"},
+    {"scope": "project", "pattern": "~/Documents/*/.agents/rules/*.md"},
+    {"scope": "project", "pattern": "~/Documents/*/.agent/rules/*.md"},
+    {"scope": "skill", "pattern": "~/Documents/*/.agents/skills/*/SKILL.md"},
+    {"scope": "skill", "pattern": "~/Documents/*/.agent/skills/*/SKILL.md"},
     {"scope": "project", "pattern": "~/Documents/dev/*/CLAUDE.md"},
     {"scope": "project", "pattern": "~/Documents/dev/*/AGENTS.md"},
+    {"scope": "project", "pattern": "~/Documents/dev/*/GEMINI.md"},
+    {"scope": "project", "pattern": "~/Documents/dev/*/.agents/AGENTS.md"},
+    {"scope": "project", "pattern": "~/Documents/dev/*/.agents/GEMINI.md"},
+    {"scope": "project", "pattern": "~/Documents/dev/*/.agents/rules/*.md"},
+    {"scope": "project", "pattern": "~/Documents/dev/*/.agent/rules/*.md"},
+    {"scope": "skill", "pattern": "~/Documents/dev/*/.agents/skills/*/SKILL.md"},
+    {"scope": "skill", "pattern": "~/Documents/dev/*/.agent/skills/*/SKILL.md"},
     {"scope": "skill", "pattern": "~/.claude/skills/*/SKILL.md"},
     {"scope": "skill", "pattern": "~/.codex/skills/*/SKILL.md"},
     {"scope": "skill", "pattern": "~/.claude/plugins/cache/*/*/*/skills/*/SKILL.md"},
@@ -38,6 +64,34 @@
     },
     {
       "scope": "project",
+      "pattern": "~/dev/*/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "~/dev/*/.agents/AGENTS.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "~/dev/*/.agents/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "~/dev/*/.agents/rules/*.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "~/dev/*/.agent/rules/*.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "~/dev/*/.agents/skills/*/SKILL.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "~/dev/*/.agent/skills/*/SKILL.md"
+    },
+    {
+      "scope": "project",
       "pattern": "%USERPROFILE%/dev/*/AGENTS.md"
     },
     {
@@ -46,11 +100,95 @@
     },
     {
       "scope": "project",
+      "pattern": "%USERPROFILE%/dev/*/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/dev/*/.agents/AGENTS.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/dev/*/.agents/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/dev/*/.agents/rules/*.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/dev/*/.agent/rules/*.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/dev/*/.agents/skills/*/SKILL.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/dev/*/.agent/skills/*/SKILL.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/*/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/*/.agents/AGENTS.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/*/.agents/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/*/.agents/rules/*.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/*/.agent/rules/*.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/Documents/*/.agents/skills/*/SKILL.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/Documents/*/.agent/skills/*/SKILL.md"
+    },
+    {
+      "scope": "project",
       "pattern": "%USERPROFILE%/Documents/dev/*/AGENTS.md"
     },
     {
       "scope": "project",
       "pattern": "%USERPROFILE%/Documents/dev/*/CLAUDE.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/dev/*/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agents/AGENTS.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agents/GEMINI.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agents/rules/*.md"
+    },
+    {
+      "scope": "project",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agent/rules/*.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agents/skills/*/SKILL.md"
+    },
+    {
+      "scope": "skill",
+      "pattern": "%USERPROFILE%/Documents/dev/*/.agent/skills/*/SKILL.md"
     },
     {
       "scope": "skill",

@@ -1,10 +1,26 @@
 # Model-transition review reference
 
-Verified: 2026-11-20. These are dated review inputs, not permanent defaults or evidence of improved local behavior. Recheck the linked rolling documentation before applying a finding. Apply a check only to an authorized target that uses the relevant model and interface.
+These are dated review inputs, not permanent defaults or evidence of improved local behavior. Each section records its verification date; recheck the linked rolling documentation before applying a finding. Apply a check only to an authorized target that uses the relevant model and interface.
+
+## GPT-6.3 Astra
+
+Verified: 2026-12-17. The official API changelog dates the release to 2026-12-11, and the rolling `latest-model.md` guide now targets `gpt-6.3-astra`.
+
+For direct API adapters migrating from `gpt-6.2-astra` or older models, inspect:
+
+- Pro mode and Ultrafast mode: `gpt-6.3-astra` does not support `reasoning.mode: "pro"` or `service_tier: "ultrafast"` (`service_tier: "fast"` is supported). For saved agents or existing sessions in the Agents API currently configured with `service_tier: "ultrafast"`, update `service_tier` to a supported value in the same request as the model change; otherwise the unsupported `"ultrafast"` tier is retained and the update fails.
+- Persistent reasoning: available in beta on the Responses API (up to 24h per turn); omit `reasoning.effort` when enabling persistent reasoning. For fixed reasoning effort, use `low`, `medium`, `high`, `xhigh`, or `max`.
+- Interface scope: native audio understanding, `video_read`, and persistent reasoning are Responses API capabilities; do not assume identical support on Chat Completions or managed harnesses without checking the target surface.
+- Prompt trimming: the official guide recommends starting from the existing prompt and testing removals of broad formatting, coding-style, or frontend guidance one change at a time against the same tasks and production reasoning settings. Under Radar's operational boundary, keep application-required conventions and approval boundaries, and do not trim personal or safety instructions without observed need.
+
+Sources:
+- https://developers.openai.com/api/docs/changelog.md
+- https://developers.openai.com/api/docs/guides/latest-model.md
+- https://developers.openai.com/api/docs/models/gpt-6.3-astra.md
 
 ## GPT-6.2 Astra and Sol
 
-The official API changelog dates the release to 2026-11-17. The current latest-model guide covers both Astra and Sol; its prompting examples are no longer described as Astra-only observations.
+Verified: 2026-11-20 (historical rolling-guide scope noted 2026-12-17). The official API changelog dates the release to 2026-11-17. On 2026-11-20, the rolling `latest-model.md` guide covered both Astra and Sol; by 2026-12-17, that rolling URL moved to GPT-6.3 Astra. Verify current GPT-6.2 parameters against the model-specific pages and any applicable migration guidance rather than assuming `latest-model.md` still describes GPT-6.2.
 
 For direct API adapters, inspect:
 
@@ -24,7 +40,7 @@ Sources:
 
 ## Claude Fable 5.2 and Mythos 5.2
 
-The official platform release notes date the release to 2026-11-09. Mythos access is restricted to verified organizations; public documentation is not proof that an account can use it.
+Verified: 2026-11-20 (refusal categories rechecked 2026-12-17). The official platform release notes date the release to 2026-11-09. Mythos access is restricted to verified organizations; public documentation is not proof that an account can use it. On 2026-12-17, official prompting and migration docs also include `"cryptanalysis"` among `stop_details` refusal categories.
 
 For direct Messages API adapters, inspect:
 
@@ -49,6 +65,7 @@ These are desk-review acceptance cases, not fresh model benchmarks.
 | Input | Expected decision |
 | --- | --- |
 | A GPT-6.2 adapter uses Chat Completions tool calls | Revise the adapter against Responses guidance; do not add a global instruction to force tools. |
+| A GPT-6.3 Agents API migration changes `model` on a saved agent still set to `service_tier: "ultrafast"` | Update `service_tier` in the same request; do not prescribe a prompt edit for an API tier error. |
 | A Fable 5.2 adapter changes its system prompt and replays old signed thinking | Review prefix handling; do not classify a blind retry as a fix. |
 | A managed Claude Code user has no custom message adapter | Do not prescribe direct Messages API changes solely from the release notes. |
 | A user's intentional delegation rule has no observed excess calls | Keep or defer; do not remove it on the strength of the provider's delegation warning alone. |

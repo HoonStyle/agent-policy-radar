@@ -29,6 +29,35 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(d.candidates('[State](/state)\n[Confidence](/confidence)',
                                       d.INDEXES[0]), [])
 
+    def test_antigravity_guidance_discovery_and_isolation(self):
+        index = 'https://antigravity.google/llms.txt'
+        self.assertIn(index, d.INDEXES)
+        text = ('[Models](https://antigravity.google/docs/models.md)\n'
+                '[Rule](/docs/rules.md)\n'
+                '[Rule duplicate](/docs/rules.md#section)\n'
+                '[Skill](/docs/skills.md)\n'
+                '[Plugin](/docs/plugins.md)\n'
+                '[GEMINI.md](/docs/gemini.md)\n'
+                '[Customization discovery](/docs/customization-discovery.md)\n'
+                '[Rule](https://antigravity.google.evil.example/docs/rules.md)\n'
+                '[Rule](https://antigravity.google@evil.example/docs/rules.md)\n'
+                '[Privacy](https://antigravity.google/privacy/)')
+        result = d.candidates(text, index)
+        expected_urls = [
+            'https://antigravity.google/docs/models.md',
+            'https://antigravity.google/docs/rules.md',
+            'https://antigravity.google/docs/skills.md',
+            'https://antigravity.google/docs/plugins.md',
+            'https://antigravity.google/docs/gemini.md',
+            'https://antigravity.google/docs/customization-discovery.md',
+        ]
+        self.assertCountEqual([r['url'] for r in result], expected_urls)
+        self.assertTrue(all(not r['verified'] for r in result))
+        self.assertEqual(
+            d.candidates('[Rules](/rules)\n[Plugins](/plugins)\n[GEMINI.md](/gemini.md)', d.INDEXES[0]),
+            [],
+        )
+
     def test_links_and_boundaries(self):
         text = '[Model migration](/docs/migration)\n[Model migration](/docs/migration#x)\n[Prompt](https://evil.example/a)\n[Prompt](https://code.claude.com@evil.example/a)\n[Home](/home)'
         result = d.candidates(text, d.INDEXES[0])
